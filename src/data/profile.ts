@@ -124,7 +124,7 @@ const en = {
     "I'm a software engineer with 7+ years in web and mobile development across React, React Native, Ruby on Rails, Django and Elixir. Since June 2024 I have built three production React Native apps at <strong>Mano</strong>, a delivery marketplace in Angola and Nigeria. I work end to end: features, analytics and attribution SDKs, deep linking, payments and app store releases.",
     'Before that I taught front-end development to classes of up to 150 students at Trybe and Le Wagon, and teaching still shapes how I work: clear code, good reviews and helping the people around me grow.',
   ],
-  stats: ['years building for web and mobile', 'production apps shipped', 'commits at Mano', 'merged pull requests'],
+  stats: ['years building for web and mobile', 'production apps shipped', 'commits at Mano since 2024', 'merged pull requests at Mano since 2024'],
   jobs: [
     {
       title: 'Software Engineer',
@@ -229,7 +229,7 @@ const pt: Text = {
     'Trabalho com desenvolvimento web e mobile há mais de 7 anos, com React, React Native, Ruby on Rails, Django e Elixir. Desde junho de 2024, desenvolvo os três apps React Native em produção da <strong>Mano</strong>, um marketplace de delivery em Angola e na Nigéria. Atuo de ponta a ponta: funcionalidades, SDKs de analytics e atribuição, deep linking, pagamentos e publicação nas lojas de apps.',
     'Antes disso, dei aulas de desenvolvimento front-end para turmas de até 150 estudantes na Trybe e na Le Wagon. A experiência em sala de aula ainda molda a forma como trabalho: código claro, revisões cuidadosas e vontade de ajudar quem está ao meu redor a crescer.',
   ],
-  stats: ['anos de desenvolvimento web e mobile', 'apps em produção', 'commits na Mano', 'pull requests integrados'],
+  stats: ['anos de desenvolvimento web e mobile', 'apps em produção', 'commits na Mano desde 2024', 'pull requests integrados na Mano desde 2024'],
   jobs: [
     {
       title: 'Software Engineer',
