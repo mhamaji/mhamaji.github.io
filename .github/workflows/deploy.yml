@@ -32,3 +32,41 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Fills the profile section of github.com/mhamaji's profile README
+  # (repo mhamaji/mhamaji) from src/data/profile.ts.
+  # Needs a PROFILE_README_TOKEN secret: a fine-grained token with
+  # Contents read/write on mhamaji/mhamaji only. Skipped if it is not set.
+  profile-readme:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.PROFILE_README_TOKEN }}
+    steps:
+      - name: Check token
+        if: env.TOKEN == ''
+        run: echo "::notice::PROFILE_README_TOKEN is not set; skipping profile README update."
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+      - uses: actions/checkout@v7
+        if: env.TOKEN != ''
+        with:
+          repository: mhamaji/mhamaji
+          token: ${{ secrets.PROFILE_README_TOKEN }}
+          path: profile
+      - uses: actions/setup-node@v7
+        if: env.TOKEN != ''
+        with:
+          node-version-file: .nvmrc
+      - name: Update profile README
+        if: env.TOKEN != ''
+        run: |
+          node scripts/profile-readme.ts profile/README.md
+          cd profile
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update profile section from mhamaji.github.io"
+          git push

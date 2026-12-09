@@ -65,3 +65,15 @@ public/robots.txt
 ## Deployment
 
 Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site with `withastro/action` and publishes it to GitHub Pages. In the repo settings, Pages must be set to deploy from **GitHub Actions**.
+
+## GitHub profile README
+
+The deploy workflow also fills the profile section of [github.com/mhamaji](https://github.com/mhamaji) (repo `mhamaji/mhamaji`) from `profile.ts`, using [`scripts/profile-readme.ts`](scripts/profile-readme.ts). It only replaces the text between `<!-- profile:start -->` and `<!-- profile:end -->`; the rest of that README is left alone.
+
+It needs a repository secret named `PROFILE_README_TOKEN`: a fine-grained personal access token with **Contents: Read and write** on `mhamaji/mhamaji` only. Without it the job is skipped.
+
+To preview the section locally:
+
+```sh
+node scripts/profile-readme.ts path/to/README.md
+```
