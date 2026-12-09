@@ -1,0 +1,33 @@
+---
+import type { Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section aria-labelledby="experience">
+  <h2 id="experience">{profile.ui.experience}</h2>
+  <ol class="timeline">
+    {
+      profile.experience.map((job) => (
+        <li class="job">
+          <div class="when">{job.period}</div>
+          <div class="what">
+            <h3>
+              {job.title} <span class="at">{job.joiner} {job.company}</span>
+            </h3>
+            <p class="where">{job.location}</p>
+            <ul>
+              {job.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

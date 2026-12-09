@@ -1,0 +1,23 @@
+---
+import { locales, type Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<nav class="lang-switch" aria-label={profile.ui.language}>
+  {
+    Object.entries(locales).map(([key, l]) =>
+      key === profile.locale ? (
+        <span aria-current="page">{l.label}</span>
+      ) : (
+        <a href={l.path} hreflang={l.lang} lang={l.lang}>
+          {l.label}
+        </a>
+      ),
+    )
+  }
+</nav>

@@ -1,0 +1,19 @@
+---
+import type { Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+  /** "short" shows button labels, "full" shows the addresses themselves. */
+  variant?: 'short' | 'full';
+}
+
+const { profile, variant = 'short' } = Astro.props;
+const full = variant === 'full';
+const linkedinLabel = profile.links.linkedin.replace(/^https:\/\/(www\.)?/, '');
+---
+
+<nav class="links" aria-label={profile.ui.contact}>
+  <a class="btn primary" href={`mailto:${profile.email}`}>{full ? profile.email : profile.ui.emailMe}</a>
+  <a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">{full ? linkedinLabel : 'LinkedIn'}</a>
+  {!full && <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>}
+</nav>

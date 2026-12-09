@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Skills from './Skills.astro';
+import Education from './Education.astro';
+import Contact from './Contact.astro';
+import { getProfile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const profile = getProfile(Astro.props.locale);
+const year = new Date().getFullYear();
+---
+
+<Base profile={profile}>
+  <Hero profile={profile} />
+  <main class="wrap">
+    <About profile={profile} />
+    <Experience profile={profile} />
+    <Skills profile={profile} />
+    <Education profile={profile} />
+    <Contact profile={profile} />
+  </main>
+  <footer class="wrap footer">
+    <p>© {year} {profile.name}</p>
+  </footer>
+</Base>

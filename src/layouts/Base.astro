@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { locales, type Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(profile.path, site);
+const ogTitle = `${profile.name}, ${profile.role}`;
+const alternates = Object.values(locales);
+
+// Structured data so search engines understand this is a person's profile.
+const current = profile.experience[0];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  inLanguage: profile.lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.role,
+    description: profile.seo.shortDescription,
+    image: profile.avatar,
+    url: canonical.href,
+    email: `mailto:${profile.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Mogi das Cruzes',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+    worksFor: current ? { '@type': 'Organization', name: current.company } : undefined,
+    alumniOf: profile.education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+    knowsAbout: (profile.skills[0]?.items ?? []).map((i) => i.split(' · ')[0]),
+    knowsLanguage: ['pt-BR', 'en'],
+    sameAs: Object.values(profile.links),
+  },
+};
+---
+
+<!doctype html>
+<html lang={profile.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name}</title>
+    <meta name="description" content={profile.seo.description} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((l) => <link rel="alternate" hreflang={l.lang} href={new URL(l.path, site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(locales.en.path, site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={profile.avatar} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={profile.seo.shortDescription} />
+    <meta property="og:image" content={profile.avatar} />
+    <meta property="og:locale" content={profile.ogLocale} />
+    {
+      alternates
+        .filter((l) => l.ogLocale !== profile.ogLocale)
+        .map((l) => <meta property="og:locale:alternate" content={l.ogLocale} />)
+    }
+    <meta property="profile:first_name" content="Mauricio" />
+    <meta property="profile:last_name" content="Hamaji Homma" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={profile.seo.shortDescription} />
+    <meta name="twitter:image" content={profile.avatar} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

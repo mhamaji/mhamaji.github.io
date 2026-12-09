@@ -1,0 +1,25 @@
+---
+import type { Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section aria-labelledby="education">
+  <h2 id="education">{profile.ui.education}</h2>
+  <ul class="edu">
+    {
+      profile.education.map((e) => (
+        <li>
+          <h3>{e.name}</h3>
+          <p>
+            {e.school} · {e.years}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,27 @@
+---
+import type { Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section aria-labelledby="skills">
+  <h2 id="skills">{profile.ui.skills}</h2>
+  <div class="skills">
+    {
+      profile.skills.map((group) => (
+        <div class="skill-group">
+          <h3>{group.name}</h3>
+          <ul class="tags">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

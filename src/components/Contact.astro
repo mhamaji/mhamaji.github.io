@@ -1,0 +1,16 @@
+---
+import type { Profile } from '../data/profile';
+import ContactLinks from './ContactLinks.astro';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section class="contact" aria-labelledby="contact">
+  <h2 id="contact">{profile.contact.heading}</h2>
+  <p>{profile.contact.text}</p>
+  <ContactLinks profile={profile} variant="full" />
+</section>

@@ -1,0 +1,25 @@
+---
+import type { Profile } from '../data/profile';
+import ContactLinks from './ContactLinks.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <img class="avatar" src={profile.avatar} alt={profile.name} width="96" height="96" />
+      <LanguageSwitcher profile={profile} />
+    </div>
+    <p class="eyebrow">{profile.role}</p>
+    <h1>{profile.name}</h1>
+    <p class="tagline">{profile.tagline}</p>
+    <p class="meta">{[profile.location, ...profile.languages].join(' · ')}</p>
+    <ContactLinks profile={profile} />
+  </div>
+</header>
