@@ -136,6 +136,7 @@ const en = {
         'Own the growth and analytics stack: attribution, deep linking, push and in-app messaging with AppsFlyer, Mixpanel, MoEngage and Firebase.',
         'Deliver customer features across search, checkout, promotions, loyalty and order tracking, and payment flows for drivers, including card-machine collection.',
         'Run the app store release cycle, from builds and QA handoff to release notes and publishing, and keep quality high with tests, code review and SonarCloud.',
+        'Use AI-assisted coding day to day with Claude, working with MCP servers and agent skills to speed up development.',
       ],
     },
     {
@@ -207,7 +208,7 @@ const pt: Text = {
   languages: ['Português (nativo)', 'Inglês (profissional)'],
   seo: {
     description:
-      'Mauricio Hamaji Homma, software engineer com foco em React, React Native e TypeScript. Mogi das Cruzes, São Paulo, Brasil.',
+      'Mauricio Hamaji Homma, software engineer com foco em React, React Native e TypeScript, em Mogi das Cruzes, São Paulo, Brasil.',
     shortDescription:
       'Mais de 7 anos de experiência em desenvolvimento web e mobile. React, React Native, TypeScript.',
   },
@@ -224,21 +225,22 @@ const pt: Text = {
   months: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
   present: 'atual',
   about: [
-    'Trabalho com desenvolvimento web e mobile há mais de 7 anos, com React, React Native, Ruby on Rails, Django e Elixir. Desde junho de 2024 construí três apps React Native em produção na <strong>Mano</strong>, um marketplace de delivery em Angola e na Nigéria. Atuo de ponta a ponta: funcionalidades, SDKs de analytics e atribuição, deep linking, pagamentos e publicação nas lojas de apps.',
-    'Antes disso, ensinei desenvolvimento front-end para turmas de até 150 estudantes na Trybe e na Le Wagon, e a experiência em sala de aula ainda molda a forma como trabalho: código claro, boas revisões e ajudar as pessoas ao meu redor a crescer.',
+    'Trabalho com desenvolvimento web e mobile há mais de 7 anos, com React, React Native, Ruby on Rails, Django e Elixir. Desde junho de 2024, desenvolvo os três apps React Native em produção da <strong>Mano</strong>, um marketplace de delivery em Angola e na Nigéria. Atuo de ponta a ponta: funcionalidades, SDKs de analytics e atribuição, deep linking, pagamentos e publicação nas lojas de apps.',
+    'Antes disso, dei aulas de desenvolvimento front-end para turmas de até 150 estudantes na Trybe e na Le Wagon. A experiência em sala de aula ainda molda a forma como trabalho: código claro, revisões cuidadosas e vontade de ajudar quem está ao meu redor a crescer.',
   ],
-  stats: ['anos desenvolvendo para web e mobile', 'apps em produção', 'commits na Mano', 'pull requests integrados'],
+  stats: ['anos de desenvolvimento web e mobile', 'apps em produção', 'commits na Mano', 'pull requests integrados'],
   jobs: [
     {
       title: 'Software Engineer',
       joiner: 'na',
-      location: 'Remoto, do Brasil',
+      location: 'Remoto (Brasil)',
       highlights: [
         'Desenvolvo e mantenho os três apps React Native da Mano (cliente, entregador/separador e lojista) para um marketplace de delivery sob demanda em Angola e na Nigéria.',
-        'Maior número de contribuições no app do cliente em 2026, com mais de 700 commits e 280 pull requests integrados desde a minha entrada.',
-        'Responsável pela stack de growth e analytics: atribuição, deep linking, push e mensagens in-app com AppsFlyer, Mixpanel, MoEngage e Firebase.',
-        'Entrego funcionalidades para clientes em busca, checkout, promoções, fidelidade e rastreamento de pedidos, além de fluxos de pagamento para entregadores, incluindo cobrança por maquininha de cartão.',
-        'Conduzo o ciclo de publicação nas lojas, dos builds e handoff para QA às release notes e à publicação, e mantenho a qualidade alta com testes, code review e SonarCloud.',
+        'Lidero em contribuições no app do cliente em 2026; desde que entrei, são mais de 700 commits e mais de 280 pull requests integrados.',
+        'Responsável pela stack de growth e analytics: atribuição, deep linking, notificações push e mensagens in-app com AppsFlyer, Mixpanel, MoEngage e Firebase.',
+        'Desenvolvo funcionalidades do app do cliente, como busca, checkout, promoções, programa de fidelidade e rastreamento de pedidos, além de fluxos de pagamento para entregadores, incluindo cobrança via maquininha de cartão.',
+        'Conduzo o ciclo de releases nas lojas, do build e da entrega para QA às notas de versão e à publicação, e garanto a qualidade com testes, code review e SonarCloud.',
+        'Uso programação assistida por IA no dia a dia com o Claude, com servidores MCP e agent skills, para acelerar o desenvolvimento.',
       ],
     },
     {
@@ -252,9 +254,9 @@ const pt: Text = {
       joiner: 'na',
       location: 'Belo Horizonte, Brasil',
       highlights: [
-        'Atuei na squad de sucesso do estudante, criando ferramentas que conectam pessoas desenvolvedoras iniciantes a oportunidades de emprego.',
-        'Foco em front-end com React, com tarefas de programação funcional em Elixir.',
-        'Mais de 340 contribuições nos repositórios privados da Trybe no GitHub.',
+        'Atuei no squad de Sucesso do Estudante, criando ferramentas que conectam pessoas desenvolvedoras iniciantes a oportunidades de emprego.',
+        'Trabalhei principalmente no front-end com React, além de tarefas de programação funcional em Elixir.',
+        'Fiz mais de 340 contribuições nos repositórios privados da Trybe no GitHub.',
       ],
     },
     {
@@ -262,9 +264,9 @@ const pt: Text = {
       joiner: 'na',
       location: 'São Paulo, Brasil',
       highlights: [
-        'Ensinei o módulo de front-end para quatro turmas de até 150 estudantes cada, com aulas ao vivo e mentoria técnica.',
+        'Lecionei o módulo de front-end para quatro turmas de até 150 estudantes cada, com aulas ao vivo e mentorias técnicas.',
         'Acompanhei o desempenho dos estudantes diariamente, aprimorei o conteúdo do curso e criei avaliações automatizadas.',
-        'Mais de 970 contribuições nos repositórios privados da Trybe no GitHub.',
+        'Fiz mais de 970 contribuições nos repositórios privados da Trybe no GitHub.',
       ],
     },
     {
@@ -272,8 +274,8 @@ const pt: Text = {
       joiner: 'na',
       location: 'São Paulo, Brasil',
       highlights: [
-        'Mentorei estudantes individualmente e em grupo na construção de aplicações web com Ruby on Rails.',
-        'Ministrei aulas ao vivo do bootcamp a partir de nov 2019.',
+        'Dei mentoria a estudantes, individualmente e em grupo, no desenvolvimento de aplicações web com Ruby on Rails.',
+        'A partir de novembro de 2019, passei a ministrar aulas ao vivo no bootcamp.',
       ],
     },
     {
@@ -281,14 +283,14 @@ const pt: Text = {
       joiner: 'na',
       location: 'São Paulo, Brasil',
       highlights: [
-        'Atuei como tech lead de infraestrutura, back end e front end, fazendo a ponte entre as necessidades dos clientes e o desenvolvimento.',
-        'Entreguei sites de e-commerce, marketplaces, páginas institucionais e sistemas de otimização para SEO.',
+        'Atuei como tech lead de infraestrutura, back end e front end, fazendo a ponte entre as necessidades dos clientes e a equipe de desenvolvimento.',
+        'Entreguei lojas virtuais, marketplaces, sites institucionais e sistemas de SEO.',
       ],
     },
   ],
   skillGroups: [
     'Web e mobile',
-    'Estado e UI',
+    'Estado e interface',
     'Analytics e growth',
     'Pagamentos e mapas',
     'Qualidade e ferramentas',
@@ -297,7 +299,7 @@ const pt: Text = {
   education: ['Bootcamp de Desenvolvimento Web Full-Stack', 'Inglês como Segunda Língua (ESL)'],
   contact: {
     heading: 'Vamos conversar',
-    text: 'Fico feliz em ouvir sobre trabalhos com React e React Native, ou só trocar ideias sobre como construir apps web e mobile.',
+    text: 'Fale comigo sobre oportunidades com React e React Native, ou só para trocar ideias sobre desenvolvimento de apps web e mobile.',
   },
 };
 
