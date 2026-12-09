@@ -12,9 +12,11 @@ const { profile } = Astro.props;
   {
     Object.entries(locales).map(([key, l]) =>
       key === profile.locale ? (
-        <span aria-current="page">{l.label}</span>
+        <span aria-current="page" title={l.name} aria-label={l.name}>
+          {l.label}
+        </span>
       ) : (
-        <a href={l.path} hreflang={l.lang} lang={l.lang}>
+        <a href={l.path} hreflang={l.lang} lang={l.lang} title={l.name} aria-label={l.name}>
           {l.label}
         </a>
       ),

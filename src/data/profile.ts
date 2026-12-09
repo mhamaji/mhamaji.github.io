@@ -4,9 +4,9 @@
 
 export type Locale = 'en' | 'pt';
 
-export const locales: Record<Locale, { path: string; lang: string; ogLocale: string; label: string }> = {
-  en: { path: '/', lang: 'en', ogLocale: 'en_US', label: 'English' },
-  pt: { path: '/pt/', lang: 'pt-BR', ogLocale: 'pt_BR', label: 'Português' },
+export const locales: Record<Locale, { path: string; lang: string; ogLocale: string; label: string; name: string }> = {
+  en: { path: '/', lang: 'en', ogLocale: 'en_US', label: 'EN', name: 'English' },
+  pt: { path: '/pt/', lang: 'pt-BR', ogLocale: 'pt_BR', label: 'PT-BR', name: 'Português (Brasil)' },
 };
 
 /** Month as "YYYY-MM", or null for a current role. */
