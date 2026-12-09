@@ -78,6 +78,16 @@ To preview the section locally:
 node scripts/profile-readme.ts path/to/README.md
 ```
 
+## CV (PDF)
+
+[`scripts/build-cv.ts`](scripts/build-cv.ts) prints a one-page CV in English and Portuguese from the same `profile.ts`, using headless Google Chrome:
+
+```sh
+node scripts/build-cv.ts --out ~/Downloads --phone "+55 ..."
+```
+
+Add `--style classic` for a traditional single-column layout (the Portuguese one follows Brazilian conventions: "Resumo profissional", MM/AAAA dates, city and state in the header), and `--objective "..."` to add an Objetivo/Objective line for a specific application. The CV's condensed text lives in [`scripts/cv-one-page.ts`](scripts/cv-one-page.ts); names, dates and contact details come from `profile.ts`. The phone number is passed on the command line so it never lands in this public repo. Without `--out`, files go to `cv/`, which is gitignored.
+
 ## License
 
 [MIT](LICENSE)
