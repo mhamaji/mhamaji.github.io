@@ -77,3 +77,7 @@ To preview the section locally:
 ```sh
 node scripts/profile-readme.ts path/to/README.md
 ```
+
+## License
+
+[MIT](LICENSE)
