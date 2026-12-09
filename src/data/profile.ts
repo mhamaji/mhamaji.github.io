@@ -50,7 +50,7 @@ const shared = {
     linkedin: 'https://www.linkedin.com/in/mhamaji',
     github: 'https://github.com/mhamaji',
   },
-  stats: ['7+', '5', '700+', '280+'],
+  stats: ['7+', '5', '320+', '280+'],
   jobs: [
     { company: 'Mano', start: '2024-06', end: null },
     { company: 'C2P Soluções Financeiras', start: '2023-06', end: '2024-04' },
@@ -80,14 +80,15 @@ const shared = {
     ],
     [
       'AppsFlyer · OneLink, SKAdNetwork',
+      'Google Analytics 4',
       'Mixpanel',
       'MoEngage',
       'Firebase · Analytics, Messaging, Remote Config, Crashlytics',
       'Meta SDK',
     ],
-    ['Stripe', 'Paystack', 'Flutterwave', 'Moniepoint POS', 'Google Maps & Places'],
+    ['Stripe', 'Paystack', 'Flutterwave', 'Moniepoint POS', 'Multicaixa Express', 'Google Maps & Places'],
     ['Jest', 'React Native Testing Library', 'Sentry', 'SonarCloud', 'Git & GitHub', 'Jira', 'Figma'],
-    ['Ruby on Rails', 'Django', 'Elixir'],
+    ['Ruby on Rails', 'Django', 'Elixir', 'Odoo'],
   ],
   education: [
     { school: 'Le Wagon', years: '2019' },
@@ -124,7 +125,7 @@ const en = {
     "I'm a software engineer with 7+ years in web and mobile development across React, React Native, Ruby on Rails, Django and Elixir. Since June 2024 I have built three production React Native apps at <strong>Mano</strong>, a delivery marketplace in Angola and Nigeria. I work end to end: features, analytics and attribution SDKs, deep linking, payments and app store releases.",
     'Before that I taught front-end development to classes of up to 150 students at Trybe and Le Wagon, and teaching still shapes how I work: clear code, good reviews and helping the people around me grow.',
   ],
-  stats: ['years building for web and mobile', 'production apps shipped', 'commits at Mano since 2024', 'merged pull requests at Mano since 2024'],
+  stats: ['years building for web and mobile', 'production apps shipped', 'Jira tickets closed at Mano since 2024', 'merged pull requests at Mano since 2024'],
   jobs: [
     {
       title: 'Software Engineer',
@@ -132,10 +133,13 @@ const en = {
       location: 'Remote from Brazil',
       highlights: [
         "Build and maintain Mano's three React Native apps (customer, driver/picker and merchant) for an on-demand delivery marketplace in Angola and Nigeria.",
-        'Top contributor to the customer app in 2026, with 700+ commits and 280+ merged pull requests since joining.',
-        'Own the growth and analytics stack: attribution, deep linking, push and in-app messaging with AppsFlyer, Mixpanel, MoEngage and Firebase.',
-        'Deliver customer features across search, checkout, promotions, loyalty and order tracking, and payment flows for drivers, including card-machine collection.',
-        'Run the app store release cycle, from builds and QA handoff to release notes and publishing, and keep quality high with tests, code review and SonarCloud.',
+        'Delivered the mobile side of major launches: marketplace search with autocomplete, a full order-tracking redesign, a raffle gamification framework, a welcome journey with free first delivery, and Black Friday themes and bundles.',
+        'Own the mobile analytics and growth stack: GA4 purchase and checkout funnels, Meta conversion tracking, Mixpanel, MoEngage, and AppsFlyer attribution and deep linking, partnering with marketing and QA on attribution, deep links and test plans.',
+        'Migrated the bulk-buy vertical to a new store model integrated with Odoo, shipped local-currency pricing (₦, Kz) across all three apps, and integrated card-terminal payments with Moniepoint, testing on real devices.',
+        'Resolved critical production crashes across checkout, payments and login, and traced hard cross-system issues in push notifications, attribution and driver dispatch to their root cause.',
+        'Cut operating costs by removing SMS login from the merchant and operations apps to reduce Twilio spend, and by fixing overuse of the Google Directions API.',
+        'Closed 320+ Jira tickets across 40+ initiatives and became the top contributor to the customer app in 2026, with 700+ commits and 280+ merged pull requests since joining; reviewed 129 pull requests from teammates.',
+        'Turn product ideas into estimated tasks for sprint planning, and run the app store release cycle, from builds and QA handoff to publishing, with test coverage tracked in SonarCloud.',
         'Use AI-assisted coding day to day with Claude, working with MCP servers and agent skills to speed up development.',
       ],
     },
@@ -152,7 +156,6 @@ const en = {
       highlights: [
         'Worked in the student success squad, building tools that connect new developers with job opportunities.',
         'Focused on front-end work in React, with functional programming tasks in Elixir.',
-        "Made 340+ contributions to Trybe's private GitHub repositories.",
       ],
     },
     {
@@ -162,7 +165,6 @@ const en = {
       highlights: [
         'Taught the front-end module to four cohorts of up to 150 students each, through live classes and technical mentoring.',
         'Tracked student performance daily, improved course content and built automated evaluations.',
-        "Made 970+ contributions to Trybe's private GitHub repositories.",
       ],
     },
     {
@@ -229,7 +231,7 @@ const pt: Text = {
     'Trabalho com desenvolvimento web e mobile há mais de 7 anos, com React, React Native, Ruby on Rails, Django e Elixir. Desde junho de 2024, desenvolvo os três apps React Native em produção da <strong>Mano</strong>, um marketplace de delivery em Angola e na Nigéria. Atuo de ponta a ponta: funcionalidades, SDKs de analytics e atribuição, deep linking, pagamentos e publicação nas lojas de apps.',
     'Antes disso, dei aulas de desenvolvimento front-end para turmas de até 150 estudantes na Trybe e na Le Wagon. A experiência em sala de aula ainda molda a forma como trabalho: código claro, revisões cuidadosas e vontade de ajudar quem está ao meu redor a crescer.',
   ],
-  stats: ['anos de desenvolvimento web e mobile', 'apps em produção', 'commits na Mano desde 2024', 'pull requests integrados na Mano desde 2024'],
+  stats: ['anos de desenvolvimento web e mobile', 'apps em produção', 'tickets do Jira concluídos na Mano desde 2024', 'pull requests integrados na Mano desde 2024'],
   jobs: [
     {
       title: 'Software Engineer',
@@ -237,10 +239,13 @@ const pt: Text = {
       location: 'Remoto (Brasil)',
       highlights: [
         'Desenvolvo e mantenho os três apps React Native da Mano (cliente, entregador/separador e lojista) para um marketplace de delivery sob demanda em Angola e na Nigéria.',
-        'Lidero em contribuições no app do cliente em 2026; desde que entrei, são mais de 700 commits e mais de 280 pull requests integrados.',
-        'Responsável pela stack de growth e analytics: atribuição, deep linking, notificações push e mensagens in-app com AppsFlyer, Mixpanel, MoEngage e Firebase.',
-        'Desenvolvo funcionalidades do app do cliente, como busca, checkout, promoções, programa de fidelidade e rastreamento de pedidos, além de fluxos de pagamento para entregadores, incluindo cobrança via maquininha de cartão.',
-        'Conduzo o ciclo de releases nas lojas, do build e da entrega para QA às notas de versão e à publicação, e garanto a qualidade com testes, code review e SonarCloud.',
+        'Entreguei a parte mobile de grandes lançamentos: busca no marketplace com autocomplete, redesign completo do acompanhamento de pedidos, um framework de gamificação com sorteios, uma jornada de boas-vindas com primeira entrega grátis, e temas e combos de Black Friday.',
+        'Responsável pela stack de analytics e growth no mobile: funis de compra e checkout no GA4, rastreamento de conversões da Meta, Mixpanel, MoEngage, e atribuição e deep linking com AppsFlyer, em parceria com marketing e QA em atribuição, deep links e planos de teste.',
+        'Migrei a vertical de compras em atacado para um novo modelo de lojas integrado ao Odoo, implementei preços em moeda local (₦, Kz) nos três apps e integrei pagamentos por maquininha de cartão com a Moniepoint, com testes em dispositivos reais.',
+        'Resolvi crashes críticos em produção no checkout, nos pagamentos e no login, e encontrei a causa raiz de problemas complexos entre sistemas em notificações push, atribuição e despacho de entregadores.',
+        'Reduzi custos operacionais ao remover o login por SMS dos apps de lojistas e de operações, diminuindo os gastos com Twilio, e ao corrigir o uso excessivo da Google Directions API.',
+        'Concluí mais de 320 tickets no Jira em mais de 40 iniciativas e fui quem mais contribuiu para o app do cliente em 2026, com mais de 700 commits e 280 pull requests integrados desde que entrei; revisei 129 pull requests do time.',
+        'Transformo ideias de produto em tarefas estimadas para o planejamento de sprint e conduzo o ciclo de releases nas lojas, do build e da entrega para QA à publicação, com cobertura de testes acompanhada no SonarCloud.',
         'Uso programação assistida por IA no dia a dia com o Claude, com servidores MCP e agent skills, para acelerar o desenvolvimento.',
       ],
     },
@@ -257,7 +262,6 @@ const pt: Text = {
       highlights: [
         'Atuei no squad de Sucesso do Estudante, criando ferramentas que conectam pessoas desenvolvedoras iniciantes a oportunidades de emprego.',
         'Trabalhei principalmente no front-end com React, além de tarefas de programação funcional em Elixir.',
-        'Fiz mais de 340 contribuições nos repositórios privados da Trybe no GitHub.',
       ],
     },
     {
@@ -267,7 +271,6 @@ const pt: Text = {
       highlights: [
         'Lecionei o módulo de front-end para quatro turmas de até 150 estudantes cada, com aulas ao vivo e mentorias técnicas.',
         'Acompanhei o desempenho dos estudantes diariamente, aprimorei o conteúdo do curso e criei avaliações automatizadas.',
-        'Fiz mais de 970 contribuições nos repositórios privados da Trybe no GitHub.',
       ],
     },
     {
