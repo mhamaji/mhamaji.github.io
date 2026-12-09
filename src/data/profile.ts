@@ -181,6 +181,7 @@ const en = {
       highlights: [
         'Acted as tech lead for infrastructure, back end and front end, and bridged client needs and development.',
         'Delivered e-commerce sites, marketplaces, institutional pages and SEO optimization systems.',
+        'Made 170+ commits and 29 merged pull requests across HortaTech projects on GitHub, including client sites and apps, a coaching platform and the Iris CMS package.',
       ],
     },
   ] satisfies JobText[],
@@ -285,6 +286,7 @@ const pt: Text = {
       highlights: [
         'Atuei como tech lead de infraestrutura, back end e front end, fazendo a ponte entre as necessidades dos clientes e a equipe de desenvolvimento.',
         'Entreguei lojas virtuais, marketplaces, sites institucionais e sistemas de SEO.',
+        'Fiz mais de 170 commits e 29 pull requests integrados em projetos da HortaTech no GitHub, incluindo sites e sistemas de clientes, uma plataforma de coaching e o pacote Iris CMS.',
       ],
     },
   ],
