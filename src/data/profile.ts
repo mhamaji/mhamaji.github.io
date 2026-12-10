@@ -96,9 +96,9 @@ const shared = {
   ],
   projects: [
     {
-      name: 'Hamaji Tools',
-      url: 'https://mhamaji.github.io/hamaji-tools/',
-      repo: 'https://github.com/mhamaji/hamaji-tools',
+      name: 'Hamaji Swissknife',
+      url: 'https://mhamaji.github.io/swissknife/',
+      repo: 'https://github.com/mhamaji/swissknife',
       stack: ['React', 'Vite', 'JavaScript', 'localStorage'],
     },
     {
