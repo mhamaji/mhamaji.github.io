@@ -96,6 +96,12 @@ const shared = {
   ],
   projects: [
     {
+      name: 'Hamaji Tools',
+      url: 'https://mhamaji.github.io/hamaji-tools/',
+      repo: 'https://github.com/mhamaji/hamaji-tools',
+      stack: ['React', 'Vite', 'JavaScript', 'localStorage'],
+    },
+    {
       name: '3DCost',
       url: 'https://mhamaji.github.io/3DCost/',
       repo: 'https://github.com/mhamaji/3DCost',
@@ -209,6 +215,7 @@ const en = {
   ],
   education: ['Full-Stack Web Development Bootcamp', 'English as a Second Language (ESL)'],
   projects: [
+    'A collection of small browser tools in one React app: curve fitting (linear, quadratic, exponential and logarithmic fits on plotted points), quick notes and an HTTP client with saved requests and history. No backend; each tool keeps its data in the browser.',
     'A cost estimator for 3D prints that runs entirely in the browser: filament and electricity costs, prints with several filaments, scaled-model estimates, saved estimates and CSV backup. No server and no build step; data stays on your device.',
   ],
   contact: {
@@ -322,6 +329,7 @@ const pt: Text = {
   ],
   education: ['Bootcamp de Desenvolvimento Web Full-Stack', 'Inglês como Segunda Língua (ESL)'],
   projects: [
+    'Uma coleção de pequenas ferramentas para o navegador em um único app React: ajuste de curvas (linear, quadrática, exponencial e logarítmica sobre pontos no gráfico), notas rápidas e um cliente HTTP com requisições salvas e histórico. Sem backend; cada ferramenta guarda seus dados no navegador.',
     'Calculadora de custo de impressões 3D que roda inteiramente no navegador: custo de filamento e de energia, impressões com vários filamentos, estimativas para modelos em escala, orçamentos salvos e backup em CSV. Sem servidor e sem etapa de build; os dados ficam no seu dispositivo.',
   ],
   contact: {
