@@ -118,6 +118,8 @@ const en = {
     contact: 'Contact',
     emailMe: 'Email me',
     language: 'Language',
+    downloadCv: 'Download CV',
+    downloadCvFull: 'Download CV (PDF)',
   },
   months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   present: 'Present',
@@ -224,6 +226,8 @@ const pt: Text = {
     contact: 'Contato',
     emailMe: 'Enviar e-mail',
     language: 'Idioma',
+    downloadCv: 'Baixar currículo',
+    downloadCvFull: 'Baixar currículo (PDF)',
   },
   months: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
   present: 'atual',
@@ -318,6 +322,11 @@ function formatMonth(ym: YearMonth, t: Text): string {
   return `${t.months[Number(month) - 1]} ${year}`;
 }
 
+/** File name (without extension) of the one-page CV built by scripts/build-cv.ts. */
+export function cvBaseName(locale: Locale): string {
+  return `${shared.name.replace(/\s+/g, '-')}-${locale === 'en' ? 'CV-EN' : 'Curriculo-PT-BR'}`;
+}
+
 export function getProfile(locale: Locale) {
   const t = text[locale];
   return {
@@ -335,6 +344,7 @@ export function getProfile(locale: Locale) {
     ),
     skills: shared.skills.map((items, i): SkillGroup => ({ name: t.skillGroups[i] ?? '', items })),
     education: shared.education.map((e, i) => ({ ...e, name: t.education[i] ?? '' })),
+    cv: `/cv/${cvBaseName(locale)}.pdf`,
   };
 }
 

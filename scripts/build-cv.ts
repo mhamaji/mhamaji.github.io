@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { getProfile, type Locale } from '../src/data/profile.ts';
+import { cvBaseName, getProfile, type Locale } from '../src/data/profile.ts';
 import { onePage } from './cv-one-page.ts';
 
 const args = process.argv.slice(2);
@@ -273,9 +273,8 @@ ${education}
 
 mkdirSync(outDir, { recursive: true });
 for (const locale of ['en', 'pt'] as const) {
-  const p = getProfile(locale);
   const styleSuffix = style === 'classic' ? (locale === 'en' ? '-classic' : '-classico') : '';
-  const base = `${p.name.replace(/\s+/g, '-')}-${labels[locale].file}-${locale === 'en' ? 'EN' : 'PT-BR'}${styleSuffix}`;
+  const base = `${cvBaseName(locale)}${styleSuffix}`;
   const html = join(outDir, `${base}.html`);
   const pdf = join(outDir, `${base}.pdf`);
   writeFileSync(html, style === 'classic' ? renderClassic(locale) : render(locale));
