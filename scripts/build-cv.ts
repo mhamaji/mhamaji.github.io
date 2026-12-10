@@ -1,11 +1,12 @@
 // Builds a printable CV (PDF) in English and Portuguese from src/data/profile.ts.
 //
 //   node scripts/build-cv.ts [--out <dir>] [--phone "+55 ..."]
-//                            [--style sidebar|classic] [--objective "..."]
+//                            [--style sidebar|classic] [--objective "..."] [--site]
 //
 // Always prints a one-page CV, using the condensed text in scripts/cv-one-page.ts.
 // --style classic prints a single-column CV; the Portuguese one follows
 // Brazilian conventions. --objective adds an "Objetivo"/"Objective" line.
+// --site prints only the CV each language's page links (see siteCvStyle).
 //
 // The phone number is passed on the command line so it never lands in this
 // public repository. PDFs are printed with headless Google Chrome.
@@ -14,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { cvBaseName, getProfile, type Locale } from '../src/data/profile.ts';
+import { cvBaseName, getProfile, siteCvStyle, type CvStyle, type Locale } from '../src/data/profile.ts';
 import { onePage } from './cv-one-page.ts';
 
 const args = process.argv.slice(2);
@@ -24,7 +25,8 @@ const arg = (name: string) => {
 };
 const outDir = resolve(arg('out') ?? 'cv');
 const phone = arg('phone');
-const style = arg('style') === 'classic' ? 'classic' : 'sidebar';
+const style: CvStyle = arg('style') === 'classic' ? 'classic' : 'sidebar';
+const site = args.includes('--site');
 const objective = arg('objective');
 
 const CHROME_PATHS = [
@@ -273,11 +275,11 @@ ${education}
 
 mkdirSync(outDir, { recursive: true });
 for (const locale of ['en', 'pt'] as const) {
-  const styleSuffix = style === 'classic' ? (locale === 'en' ? '-classic' : '-classico') : '';
-  const base = `${cvBaseName(locale)}${styleSuffix}`;
+  const localeStyle = site ? siteCvStyle[locale] : style;
+  const base = cvBaseName(locale, localeStyle);
   const html = join(outDir, `${base}.html`);
   const pdf = join(outDir, `${base}.pdf`);
-  writeFileSync(html, style === 'classic' ? renderClassic(locale) : render(locale));
+  writeFileSync(html, localeStyle === 'classic' ? renderClassic(locale) : render(locale));
   execFileSync(chrome, [
     '--headless',
     '--disable-gpu',
