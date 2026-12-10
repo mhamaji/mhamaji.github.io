@@ -13,7 +13,7 @@ interface OnePage {
 export const onePage: Record<Locale, OnePage> = {
   en: {
     about: [
-      'Software engineer with 7+ years in web and mobile, focused on React Native, React and TypeScript. At Mano I build and ship three production apps for a delivery marketplace in Angola and Nigeria, end to end: features, analytics, payments and app store releases. Former front-end instructor for classes of up to 150 students.',
+      'Software engineer with 7+ years in web and mobile, focused on React, React Native and TypeScript. At Mano I build and ship three production apps for a delivery marketplace in Angola and Nigeria, end to end: features, analytics, payments and app store releases. Former front-end instructor for classes of up to 150 students.',
     ],
     highlights: [
       [
@@ -30,7 +30,7 @@ export const onePage: Record<Locale, OnePage> = {
       ['Tech lead across infrastructure, back end and front end for e-commerce sites, marketplaces and client apps; 170+ commits and 29 merged pull requests.'],
     ],
     skills: [
-      { name: 'Mobile & web', items: ['React Native', 'React', 'TypeScript', 'JavaScript', 'iOS', 'Android'] },
+      { name: 'Mobile & web', items: ['React', 'React Native', 'TypeScript', 'JavaScript', 'iOS', 'Android'] },
       { name: 'State & UI', items: ['MobX', 'React Navigation', 'Reanimated', 'FlashList', 'React Hook Form + Zod'] },
       { name: 'Analytics & growth', items: ['AppsFlyer', 'Google Analytics 4', 'Firebase', 'Mixpanel', 'MoEngage'] },
       { name: 'Payments', items: ['Stripe', 'Paystack', 'Flutterwave', 'Moniepoint', 'Multicaixa Express'] },
@@ -40,7 +40,7 @@ export const onePage: Record<Locale, OnePage> = {
   },
   pt: {
     about: [
-      'Mais de 7 anos de experiência em desenvolvimento web e mobile, com foco em React Native, React e TypeScript. Na Mano, desenvolvo e publico três apps em produção para um marketplace de delivery em Angola e na Nigéria, de ponta a ponta: funcionalidades, analytics, pagamentos e publicação nas lojas. Experiência anterior como docente de front-end para turmas de até 150 estudantes.',
+      'Mais de 7 anos de experiência em desenvolvimento web e mobile, com foco em React, React Native e TypeScript. Na Mano, desenvolvo e publico três apps em produção para um marketplace de delivery em Angola e na Nigéria, de ponta a ponta: funcionalidades, analytics, pagamentos e publicação nas lojas. Experiência anterior como docente de front-end para turmas de até 150 estudantes.',
     ],
     highlights: [
       [
@@ -57,7 +57,7 @@ export const onePage: Record<Locale, OnePage> = {
       ['Tech lead de infraestrutura, back end e front end em lojas virtuais, marketplaces e sistemas de clientes; mais de 170 commits e 29 pull requests integrados.'],
     ],
     skills: [
-      { name: 'Mobile e web', items: ['React Native', 'React', 'TypeScript', 'JavaScript', 'iOS', 'Android'] },
+      { name: 'Mobile e web', items: ['React', 'React Native', 'TypeScript', 'JavaScript', 'iOS', 'Android'] },
       { name: 'Estado e interface', items: ['MobX', 'React Navigation', 'Reanimated', 'FlashList', 'React Hook Form + Zod'] },
       { name: 'Analytics e growth', items: ['AppsFlyer', 'Google Analytics 4', 'Firebase', 'Mixpanel', 'MoEngage'] },
       { name: 'Pagamentos', items: ['Stripe', 'Paystack', 'Flutterwave', 'Moniepoint', 'Multicaixa Express'] },
