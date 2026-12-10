@@ -322,15 +322,9 @@ function formatMonth(ym: YearMonth, t: Text): string {
   return `${t.months[Number(month) - 1]} ${year}`;
 }
 
-export type CvStyle = 'sidebar' | 'classic';
-
-/** CV style linked from each language's page: the Portuguese one follows Brazilian conventions. */
-export const siteCvStyle: Record<Locale, CvStyle> = { en: 'sidebar', pt: 'classic' };
-
 /** File name (without extension) of the one-page CV built by scripts/build-cv.ts. */
-export function cvBaseName(locale: Locale, style: CvStyle = 'sidebar'): string {
-  const base = `${shared.name.replace(/\s+/g, '-')}-${locale === 'en' ? 'CV-EN' : 'Curriculo-PT-BR'}`;
-  return style === 'classic' ? `${base}-${locale === 'en' ? 'classic' : 'classico'}` : base;
+export function cvBaseName(locale: Locale): string {
+  return `${shared.name.replace(/\s+/g, '-')}-${locale === 'en' ? 'CV-EN' : 'Curriculo-PT-BR'}`;
 }
 
 export function getProfile(locale: Locale) {
@@ -350,7 +344,7 @@ export function getProfile(locale: Locale) {
     ),
     skills: shared.skills.map((items, i): SkillGroup => ({ name: t.skillGroups[i] ?? '', items })),
     education: shared.education.map((e, i) => ({ ...e, name: t.education[i] ?? '' })),
-    cv: `/cv/${cvBaseName(locale, siteCvStyle[locale])}.pdf`,
+    cv: `/cv/${cvBaseName(locale)}.pdf`,
   };
 }
 

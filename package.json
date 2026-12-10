@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "cv": "rm -rf public/cv && node scripts/build-cv.ts --out public/cv --site && rm -f public/cv/*.html",
+    "cv": "rm -rf public/cv && node scripts/build-cv.ts --out public/cv",
     "prebuild": "npm run cv",
     "build": "astro check && astro build",
     "preview": "astro preview",
