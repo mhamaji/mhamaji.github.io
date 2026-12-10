@@ -94,6 +94,14 @@ const shared = {
     { school: 'Le Wagon', years: '2019' },
     { school: 'International House Vancouver', years: '2011 – 2012' },
   ],
+  projects: [
+    {
+      name: '3DCost',
+      url: 'https://mhamaji.github.io/3DCost/',
+      repo: 'https://github.com/mhamaji/3DCost',
+      stack: ['JavaScript', 'HTML', 'CSS', 'localStorage'],
+    },
+  ],
 };
 
 // ---------------------------------------------------------------- text per language
@@ -118,8 +126,10 @@ const en = {
     contact: 'Contact',
     emailMe: 'Email me',
     language: 'Language',
+    projects: 'Personal projects',
+    liveApp: 'Live app',
+    code: 'Code',
     downloadCv: 'Download CV',
-    downloadCvFull: 'Download CV (PDF)',
   },
   months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   present: 'Present',
@@ -198,6 +208,9 @@ const en = {
     'Also worked with',
   ],
   education: ['Full-Stack Web Development Bootcamp', 'English as a Second Language (ESL)'],
+  projects: [
+    'A cost estimator for 3D prints that runs entirely in the browser: filament and electricity costs, prints with several filaments, scaled-model estimates, saved estimates and CSV backup. No server and no build step; data stays on your device.',
+  ],
   contact: {
     heading: "Let's talk",
     text: "I'm happy to hear about React and React Native work, or just to swap notes on building web and mobile apps.",
@@ -226,8 +239,10 @@ const pt: Text = {
     contact: 'Contato',
     emailMe: 'Enviar e-mail',
     language: 'Idioma',
+    projects: 'Projetos pessoais',
+    liveApp: 'Ver app',
+    code: 'Código',
     downloadCv: 'Baixar currículo',
-    downloadCvFull: 'Baixar currículo (PDF)',
   },
   months: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
   present: 'atual',
@@ -306,6 +321,9 @@ const pt: Text = {
     'Também trabalhei com',
   ],
   education: ['Bootcamp de Desenvolvimento Web Full-Stack', 'Inglês como Segunda Língua (ESL)'],
+  projects: [
+    'Calculadora de custo de impressões 3D que roda inteiramente no navegador: custo de filamento e de energia, impressões com vários filamentos, estimativas para modelos em escala, orçamentos salvos e backup em CSV. Sem servidor e sem etapa de build; os dados ficam no seu dispositivo.',
+  ],
   contact: {
     heading: 'Vamos conversar',
     text: 'Fale comigo sobre oportunidades com React e React Native, ou só para trocar ideias sobre desenvolvimento de apps web e mobile.',
@@ -344,7 +362,13 @@ export function getProfile(locale: Locale) {
     ),
     skills: shared.skills.map((items, i): SkillGroup => ({ name: t.skillGroups[i] ?? '', items })),
     education: shared.education.map((e, i) => ({ ...e, name: t.education[i] ?? '' })),
-    cv: `/cv/${cvBaseName(locale)}.pdf`,
+    projects: shared.projects.map((pr, i) => ({ ...pr, description: t.projects[i] ?? '' })),
+    // Both CVs are offered on every page, in the order of `locales`.
+    cvs: (Object.keys(locales) as Locale[]).map((l) => ({
+      href: `/cv/${cvBaseName(l)}.pdf`,
+      lang: locales[l].lang,
+      label: locales[l].label,
+    })),
   };
 }
 

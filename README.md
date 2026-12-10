@@ -94,7 +94,7 @@ node scripts/build-cv.ts --out ~/Downloads --phone "+55 ..."
 
 Add `--objective "..."` to put an Objective/Objetivo line on top for a specific application. The CV's condensed text lives in [`scripts/cv-one-page.ts`](scripts/cv-one-page.ts); names, dates, contact details and education come from `profile.ts`. The phone number is passed on the command line so it never lands in this public repo. Without `--out`, files go to `cv/`, which is gitignored. The script uses `.venv/bin/rendercv` when it exists, `rendercv` from your `PATH` otherwise, or the path in `RENDERCV`.
 
-The site links the CV in each page's language. `npm run build` runs `npm run cv` first, which prints both PDFs without a phone number into `public/cv/` (gitignored), so the deployed CV always matches the current content; the deploy workflow installs RenderCV for this. Run `npm run cv` before `npm run dev` to try the download links locally.
+Both pages link both CVs (English and Portuguese). `npm run build` runs `npm run cv` first, which prints both PDFs without a phone number into `public/cv/` (gitignored), so the deployed CV always matches the current content; the deploy workflow installs RenderCV for this. Run `npm run cv` before `npm run dev` to try the download links locally.
 
 ## License
 

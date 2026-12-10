@@ -1,0 +1,41 @@
+---
+import type { Profile } from '../data/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section aria-labelledby="projects">
+  <h2 id="projects">{profile.ui.projects}</h2>
+  <ul class="projects">
+    {
+      profile.projects.map((p) => (
+        <li class="project">
+          <h3>
+            <a href={p.url} target="_blank" rel="noopener">
+              {p.name}
+            </a>
+          </h3>
+          <p>{p.description}</p>
+          <ul class="tags">
+            {p.stack.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          <p class="project-links">
+            <a href={p.url} target="_blank" rel="noopener">
+              {profile.ui.liveApp}
+            </a>
+            <span aria-hidden="true"> · </span>
+            <a href={p.repo} target="_blank" rel="noopener">
+              {profile.ui.code}
+            </a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

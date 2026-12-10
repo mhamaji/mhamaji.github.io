@@ -16,5 +16,11 @@ const linkedinLabel = profile.links.linkedin.replace(/^https:\/\/(www\.)?/, '');
   <a class="btn primary" href={`mailto:${profile.email}`}>{full ? profile.email : profile.ui.emailMe}</a>
   <a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">{full ? linkedinLabel : 'LinkedIn'}</a>
   {!full && <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>}
-  <a class="btn" href={profile.cv} download>{full ? profile.ui.downloadCvFull : profile.ui.downloadCv}</a>
+  {
+    profile.cvs.map((cv) => (
+      <a class="btn" href={cv.href} hreflang={cv.lang} type="application/pdf" download>
+        {profile.ui.downloadCv} ({cv.label})
+      </a>
+    ))
+  }
 </nav>
